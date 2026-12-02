@@ -14,21 +14,28 @@
     <section class="products">
         <h2>Featured Pieces</h2>
 
-        <div class="product-grid">
+        <div class="product-grid featured-grid">
 
+            
             <div class="product-card">
-                <h3>Pearl Pendant</h3>
-                <p>$165</p>
+                <img src="images/products/nira-pendant.jpg" alt="Nira Pendant">
+                <h3>Nira Pendant</h3>
+                <p>$325</p>
+                <a href="product.php?id=7" class="button">View Details</a>
             </div>
 
             <div class="product-card">
-                <h3>Baroque Earrings</h3>
-                <p>$195</p>
+                <img src="images/products/sabine-earrings.jpg" alt="Sabine Earrings">
+                <h3>Sabine Earrings</h3>
+                <p>$175</p>
+                <a href="product.php?id=4" class="button">View Details</a>
             </div>
 
             <div class="product-card">
-                <h3>Pearl Ring</h3>
-                <p>$145</p>
+                <img src="images/products/forma-necklace.jpg" alt="Forma Necklace">
+                <h3>Forma Necklace</h3>
+                <p>$275</p>
+                <a href="product.php?id=1" class="button">View Details</a>
             </div>
 
         </div>

@@ -1,40 +1,144 @@
-<?php include __DIR__ . '/parts/header.php'; ?>
+<?php
+// Connect to database
+require __DIR__ . '/config.php';
+
+// Get product ID
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+$product = null;
+
+// Get product details
+if ($id && $id > 0) {
+
+    $stmt = $conn->prepare("SELECT * FROM products WHERE id = ?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $product = $result->fetch_assoc();
+
+    $stmt->close();
+}
+
+include __DIR__ . '/parts/header.php';
+?>
 
 <main>
 
-    <!-- Product Details -->
-    <section class="hero">
+    <?php if ($product): ?>
 
-        <p>LUNE JEWELRY</p>
+        <!-- Product Details -->
+        <section class="hero">
 
-        <h2>Baroque Pearl Earrings</h2>
+            <img
+                class="product-detail-image"
+                src="images/products/<?= rawurlencode(basename($product['thumbnail'])) ?>"
+                alt="<?= htmlspecialchars($product['name']) ?>"
+            >
 
-        <p>$195</p>
+            <p>LUNE JEWELRY</p>
 
-        <p>
-            A modern interpretation of classic pearl jewelry.
-            Featuring naturally unique baroque pearls,
-            thoughtfully selected for their shape and luster.
-        </p>
+            <h2>
+                <?= htmlspecialchars($product['name']) ?>
+            </h2>
 
-        <a href="cart.php" class="button">Add to Cart</a>
+            <p>
+                $<?= number_format((float)$product['price'], 2) ?>
+            </p>
 
-    </section>
+            <p>
+                <?= nl2br(htmlspecialchars($product['description'] ?? '')) ?>
+            </p>
 
-    <!-- Product Information -->
-    <section class="about">
+            <!-- Add to Cart Form -->
+            <form action="cart_actions.php?action=add-to-cart" method="post">
 
-        <h2>Product Details</h2>
+                <input
+                    type="hidden"
+                    name="product-id"
+                    value="<?= (int)$product['id'] ?>"
+                >
 
-        <p>Material: Natural Freshwater Pearls</p>
+                <!-- Pearl Color -->
+                <p>
+                    <label for="color">Pearl Color</label>
+                </p>
 
-        <p>Style: Modern, Minimalist</p>
+                <select name="color" id="color">
 
-        <p>Each pearl is naturally unique in shape and appearance.</p>
+                    <option value="White">White</option>
+                    <option value="Pink">Pink</option>
+                    <option value="Lavender">Lavender</option>
 
-        <a href="shop.php" class="button">Back to Shop</a>
+                </select>
 
-    </section>
+                <!-- Quantity -->
+                <p>
+                    <label for="amount">Quantity</label>
+                </p>
+
+                <select name="amount" id="amount">
+
+                    <?php for ($i = 1; $i <= 10; $i++): ?>
+
+                        <option value="<?= $i ?>">
+                            <?= $i ?>
+                        </option>
+
+                    <?php endfor; ?>
+
+                </select>
+
+                <!-- Add to Cart Button -->
+                <p>
+                    <input
+                        type="submit"
+                        class="button"
+                        value="Add to Cart"
+                    >
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Product Information -->
+        <section class="about">
+
+            <h2>Product Details</h2>
+
+            <p>
+                Category:
+                <?= htmlspecialchars($product['category'] ?? '') ?>
+            </p>
+
+            <p>
+                Natural pearls, thoughtfully selected for everyday wear.
+            </p>
+
+            <a href="shop.php" class="button">
+                Back to Shop
+            </a>
+
+        </section>
+
+    <?php else: ?>
+
+        <!-- Product Not Found -->
+        <section class="hero">
+
+            <h2>Product Not Found</h2>
+
+            <p>Sorry, this product is not available.</p>
+
+            <a href="shop.php" class="button">
+                Back to Shop
+            </a>
+
+        </section>
+
+    <?php endif; ?>
 
 </main>
 
@@ -42,3 +146,5 @@
 
 </body>
 </html>
+
+<?php $conn->close(); ?>

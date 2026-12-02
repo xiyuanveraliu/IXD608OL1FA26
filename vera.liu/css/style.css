@@ -98,3 +98,143 @@ header h1 a {
     color: #222;
     text-decoration: none;
 }
+
+/* Module 12: Search, Sort, and Filter */
+
+.shop-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+.shop-controls input,
+.shop-controls select {
+    padding: 12px;
+    border: 1px solid #aaa;
+    background: white;
+    color: #222;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    width: 240px;
+    box-sizing: border-box;
+}
+
+.shop-controls .button {
+    margin-top: 0;
+    padding: 12px 24px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 600px) {
+    .shop-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .shop-controls input,
+    .shop-controls select,
+    .shop-controls .button {
+        width: 100%;
+    }
+
+    .product-grid {
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 60px 8%;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+    }
+}
+
+/* Module 13: Responsive Product Grid */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    min-width: 0;
+    padding: 24px 20px;
+    box-sizing: border-box;
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 1000px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Module 13: Image and Layout Refinements */
+
+.product-grid {
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.product-card img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin: 0 auto 20px;
+}
+
+.product-detail-image {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: 0 auto 32px;
+}
+
+.featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+    .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
